@@ -118,9 +118,9 @@ export default function AboutPage() {
       <DotMenu />
 
       {/* 1 + 2. Label and two-tone intro */}
-      <section className="flex min-h-[85svh] flex-col px-6 pt-8 md:px-9 md:pt-9">
+      <section className="flex min-h-svh flex-col px-6 pt-8 md:px-9 md:pt-9">
         <Label>about</Label>
-        <h1 className="max-w-[60ch] text-[clamp(1.6rem,3vw,2.6rem)] leading-[1.25] font-normal tracking-[-0.02em]">
+        <h1 className="text-[clamp(1.8rem,3.4vw,3rem)] leading-[1.15] tracking-[-0.03em]">
           {/* .map() turns each item of the array into a <span> */}
           {intro.map((piece) => (
             <span key={piece.text} className={piece.highlight ? 'text-black' : 'text-black/40'}>
