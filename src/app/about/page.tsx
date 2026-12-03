@@ -1,6 +1,6 @@
-import Link from 'next/link'
+//import Link from 'next/link'
 import { Footer } from '@/components/Footer'
-import { DotMenu } from '@/components/DotMenu'
+import { DotMenu } from '../../components/DotMenu'
 
 /* ─────────────────────────────────────────────
    CONTENT
