@@ -1,5 +1,7 @@
-// One object per project. The "type" describes the shape every object must have,
-// so VS Code warns you if you forget a field or misspell one.
+
+import type { Section } from './case-study'
+import { tokumaCaseStudy } from './case-studies/tokuma'
+
 export type Project = {
   slug: string // used in the URL: /projects/<slug>
   title: string
@@ -7,21 +9,60 @@ export type Project = {
   category: string
   year: string
   month: number // 1 = jan … 12 = dec
+  period?: string // overrides the date row, e.g. 'jan 2026 – present'
+  links?: { label: string; url: string }[]
+  caseStudy?: Section[]
   palette: 'coral' | 'blue' | 'lime' | 'ink' | 'violet' | 'sky' | 'orange' | 'silver'
   image?: string // a file in /public, e.g. '/projects/foo.jpg'
   intro?: string
   summary?: string
   role?: string
   tools?: string
+  gallery?: (string | null)[] // array of file paths in /public, e.g. ['/projects/foo.jpg', '/projects/bar.jpg']
 }
 export const projects: Project[] = [
-  { slug: 'project-one', title: 'project one', client: 'client', category: 'design', year: '2026', month: 3, palette: 'coral',
-    intro: 'a one-line hook that says what this project is.',
-    summary: 'a few more sentences about the problem, what you did and what came out of it. this part shows in grey.',
-    role: 'design, research, front-end',
-    tools: 'figma, next.js, python',
-    image: '/projects/project-one.jpg',},
-  { slug: 'project-two', title: 'project two', client: 'client', category: 'research', year: '2026', month: 3, palette: 'blue' },
+  { 
+    slug: 'campus-map', // the URL: /projects/campus-map, lowercase-with-hyphens
+    title: 'campus map',
+    client: 'university of xyz',
+    category: 'accessible design',
+    year: '2025',
+    month: 10, // october
+    palette: 'coral', // only used if there's no image
+    image: '/projects/campus-map/cover.jpg',
+    intro: 'an accessible wayfinding map for students with low vision.',
+    summary:
+      'i ran interviews with 12 students, prototyped in figma and tested three versions. the final map is now used at the main entrance.',
+    role: 'research, interaction design',
+    tools: 'figma, react',
+    gallery: [
+      '/projects/campus-map/1.jpg',
+      '/projects/campus-map/2.jpg',
+      '/projects/campus-map/3.jpg',
+    ],
+  },
+    {
+    slug: 'tokuma',
+    title: 'tokuma',
+    client: '[client]', // who it was for
+    category: 'full-stack · data',
+    year: '2026', // your START date: this is where it sits on the timeline
+    month: 1,
+    palette: 'lime',
+    intro: 'making circularity data trustworthy.',
+    summary: 'a circular-economy analytics platform: scoring engine, data pipeline and investor dashboards.',
+    role: 'full-stack developer: platform, scoring engine, financial engine and data model',
+    tools: 'next.js 14 · typescript · tailwind · recharts · supabase (postgres + rls) · vercel · node test runner',
+    period: '[start date] – present (pilot dec 2026 – jan 2027)',
+    // links: [
+    //   { label: 'live demo', url: 'https://...' },
+    //   { label: 'repo', url: 'https://github.com/...' },
+    //   { label: 'video', url: 'https://...' },
+    // ],
+    // image: '/projects/tokuma/cover.jpg',
+    // gallery: ['/projects/tokuma/dashboard.jpg', '/projects/tokuma/score.jpg', '/projects/tokuma/financial.jpg', '/projects/tokuma/qr.jpg'],
+    caseStudy: tokumaCaseStudy,
+  },
   { slug: 'project-three', title: 'project three', client: 'client', category: 'ml', year: '2025', month: 10, palette: 'lime' },
   { slug: 'project-four', title: 'project four', client: 'client', category: 'hci', year: '2025', month: 10, palette: 'ink' },
   { slug: 'project-five', title: 'project five', client: 'client', category: 'design', year: '2025', month: 10, palette: 'violet' },

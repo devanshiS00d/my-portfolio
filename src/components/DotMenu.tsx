@@ -52,7 +52,7 @@ export function DotMenu() {
           <p>devanshi sood:</p>
           <p>designer &amp; developer</p>
           <p>
-            contact: <a className="hover:opacity-60" href="mailto:you@example.com">you@example.com</a>
+            contact: <a className="hover:opacity-60" href="mailto:devanshi5sood@gmail.com">devanshi5sood@gmail.com</a>
           </p>
           <p className="mt-6 text-white/50">© {new Date().getFullYear()}</p>
         </div>

@@ -5,9 +5,8 @@ import { notFound } from 'next/navigation'
 import { DotMenu } from '@/components/DotMenu'
 import { Footer } from '@/components/Footer'
 import { getProject, projects } from '@/content/projects'
-
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
-
+import { CaseStudy } from '@/content/CaseStudy'
 // Next gives every [slug] page its slug through "params"
 type Props = { params: Promise<{ slug: string }> }
 
@@ -70,10 +69,39 @@ export default async function ProjectPage({ params }: Props) {
           <dl className="mt-12 grid max-w-md grid-cols-[auto_1fr] gap-x-8 gap-y-2 border-t border-black/15 pt-4 text-sm">
             <Detail label="client" value={project.client} />
             <Detail label="category" value={project.category} />
-            <Detail label="date" value={`${MONTHS[project.month - 1]} ${project.year}`} />
+            <Detail label="timeline" value={project.period ?? `${MONTHS[project.month - 1]} ${project.year}`} />
             <Detail label="role" value={project.role} />
-            <Detail label="tools" value={project.tools} />
+            <Detail label="stack" value={project.tools} />
           </dl>
+          {project.links && project.links.length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-6 text-sm">
+            {project.links.map((link) => (
+              <li key={link.url}>
+                <a className="underline-offset-4 hover:underline" href={link.url} rel="noreferrer" target="_blank">
+                  {link.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {project.caseStudy && (
+          <nav aria-label="Contents" className="mt-12 hidden text-sm md:block">
+            <p className="mb-2 text-xs text-black/45">contents:</p>
+            <ol className="columns-2 gap-6">
+              {project.caseStudy.map((section, i) => {
+                const number = String(i + 1).padStart(2, '0')
+                return (
+                  <li className="py-0.5" key={section.title}>
+                    <a className="text-black/50 hover:text-black" href={`#section-${number}`}>
+                      <span className="text-black/30 tabular-nums">{number}</span> {section.title}
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+          </nav>
+        )} 
         </aside>
 
         {/* RIGHT: black image panels */}
@@ -97,7 +125,8 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
       </div>
-
+      {project.caseStudy && <CaseStudy sections={project.caseStudy} />}
+      
       {/* MORE WORKS: swipe sideways, snaps to each tile */}
       <section className="mt-28 px-6 md:px-9">
         <p className="mb-4 text-xs text-black/45">more works:</p>
