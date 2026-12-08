@@ -1,7 +1,7 @@
 
 import type { Section } from './case-study'
 import { tokumaCaseStudy } from './case-studies/tokuma'
-
+import { wildfireCaseStudy } from './case-studies/wildfire'
 export type Project = {
   slug: string // used in the URL: /projects/<slug>
   title: string
@@ -19,6 +19,7 @@ export type Project = {
   role?: string
   tools?: string
   gallery?: (string | null)[] // array of file paths in /public, e.g. ['/projects/foo.jpg', '/projects/bar.jpg']
+    extraDetails?: { label: string; value: string }[] // any extra rows: context, data, team…
 }
 export const projects: Project[] = [
   { 
@@ -63,7 +64,30 @@ export const projects: Project[] = [
     // gallery: ['/projects/tokuma/dashboard.jpg', '/projects/tokuma/score.jpg', '/projects/tokuma/financial.jpg', '/projects/tokuma/qr.jpg'],
     caseStudy: tokumaCaseStudy,
   },
-  { slug: 'project-three', title: 'project three', client: 'client', category: 'ml', year: '2025', month: 10, palette: 'lime' },
+    {
+    slug: 'wildfire-forecasting',
+    title: 'forecasting wildfire danger',
+    client: 'georgia tech',
+    category: 'machine learning',
+    year: '2025', // ← your term's year (where it sits on the timeline)
+    month: 9, // ← month the course started
+    palette: 'orange',
+    intro: 'forecasting wildfire danger with transformers.',
+    summary: 'multi-month burn index forecasts for 300 u.s. weather stations.',
+    role: 'sole developer: data pipeline, feature engineering, model design, evaluation',
+    tools: 'python · pandas · numpy · scikit-learn · tensorflow/keras · matplotlib · google colab (gpu)',
+    extraDetails: [
+      { label: 'context', value: 'course project, eas 8803 [term/year]' },
+      { label: 'data', value: '21 years of monthly station data (2000–2020), adapted from [paper]' },
+    ],
+    // links: [
+    //   { label: 'notebook', url: 'https://...' },
+    //   { label: 'repo', url: 'https://github.com/...' },
+    //   { label: 'paper', url: 'https://...' }, // the SSRN link for the data source
+    // ],
+    // gallery: ['/projects/wildfire-forecasting/error-vs-lead.png', '/projects/wildfire-forecasting/station-1590.png'],
+    caseStudy: wildfireCaseStudy,
+  },
   { slug: 'project-four', title: 'project four', client: 'client', category: 'hci', year: '2025', month: 10, palette: 'ink' },
   { slug: 'project-five', title: 'project five', client: 'client', category: 'design', year: '2025', month: 10, palette: 'violet' },
   { slug: 'project-six', title: 'project six', client: 'client', category: 'web', year: '2025', month: 4, palette: 'sky' },

@@ -72,6 +72,7 @@ export default async function ProjectPage({ params }: Props) {
             <Detail label="timeline" value={project.period ?? `${MONTHS[project.month - 1]} ${project.year}`} />
             <Detail label="role" value={project.role} />
             <Detail label="stack" value={project.tools} />
+            {project.extraDetails?.map((row) => <Detail key={row.label} label={row.label} value={row.value} />)}
           </dl>
           {project.links && project.links.length > 0 && (
           <ul className="mt-6 flex flex-wrap gap-6 text-sm">
